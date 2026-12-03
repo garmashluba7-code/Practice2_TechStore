@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товарів — TechStore</title>
+    <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header>
+    <nav class="menu">
+        <a href="index.html">Головна</a>
+        <a href="products.html" class="active">Каталог товарів</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Каталог комп'ютерної техніки</h1>
+
+    <p>Оберіть потрібну техніку в нашому магазині TechStore!</p>
+
+    <h2>Наші товари</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Назва</th>
+                <th>Категорія</th>
+                <th>Ціна (грн)</th>
+                <th>Кількість</th>
+                <th>Опис</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>ASUS VivoBook</td>
+                <td>Ноутбуки</td>
+                <td>25000</td>
+                <td>5</td>
+                <td>Сучасний ноутбук для навчання</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Lenovo IdeaPad</td>
+                <td>Ноутбуки</td>
+                <td>22000</td>
+                <td>4</td>
+                <td>Ноутбук для роботи</td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>Samsung Monitor</td>
+                <td>Монітори</td>
+                <td>6500</td>
+                <td>8</td>
+                <td>Монітор з якісним зображенням</td>
+            </tr>
+
+            <tr>
+                <td>4</td>
+                <td>Logitech K380</td>
+                <td>Клавіатури</td>
+                <td>1800</td>
+                <td>10</td>
+                <td>Бездротова клавіатура</td>
+            </tr>
+
+            <tr>
+                <td>5</td>
+                <td>HP Pavilion</td>
+                <td>Комп'ютери</td>
+                <td>32000</td>
+                <td>3</td>
+                <td>Потужний персональний комп'ютер</td>
+            </tr>
+
+            <tr>
+                <td>6</td>
+                <td>Logitech G102</td>
+                <td>Мишки</td>
+                <td>900</td>
+                <td>12</td>
+                <td>Ігрова комп'ютерна мишка</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <section>
+        <h2>Додати новий товар</h2>
+
+        <form method="get" action="https://httpbin.org/get">
+
+            <label for="name">Назва товару *</label>
+            <input id="name" name="Name" required maxlength="100">
+
+            <label for="category">Категорія *</label>
+            <select id="category" name="Category" required>
+                <option value="">Оберіть категорію</option>
+                <option value="Ноутбуки">Ноутбуки</option>
+                <option value="Комп'ютери">Комп'ютери</option>
+                <option value="Монітори">Монітори</option>
+                <option value="Клавіатури">Клавіатури</option>
+                <option value="Мишки">Мишки</option>
+            </select>
+
+            <label for="price">Ціна (грн) *</label>
+            <input id="price" name="Price" type="number" min="1" required>
+
+            <label for="quantity">Кількість *</label>
+            <input id="quantity" name="Quantity" type="number" min="0" required>
+
+            <label for="description">Опис товару</label>
+            <textarea id="description" name="Description" maxlength="300"></textarea>
+
+            <button type="submit">Зберегти товар</button>
+
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 TechStore. Усі права захищені.</p>
+</footer>
+
+</body>
+</html>

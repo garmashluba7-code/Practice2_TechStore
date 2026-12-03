@@ -1,0 +1,138 @@
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f6f9;
+    color: #212529;
+}
+
+.menu {
+    background-color: #26374a;
+    padding: 18px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    margin-right: 25px;
+    font-size: 17px;
+}
+
+.menu a.active,
+.menu a:hover {
+    color: #ffc107;
+}
+
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+h1 {
+    color: #26374a;
+}
+
+h2 {
+    color: #34495e;
+    margin-top: 30px;
+}
+
+.welcome {
+    background-color: #dce8f5;
+    padding: 40px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.button {
+    display: inline-block;
+    background-color: #26374a;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+.button:hover {
+    background-color: #405d7a;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: white;
+    margin-bottom: 30px;
+}
+
+th, td {
+    border: 1px solid #d5dce3;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #26374a;
+    color: white;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 12px;
+    max-width: 650px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input, select, textarea {
+    padding: 10px;
+    border: 1px solid #bfc8d2;
+    border-radius: 5px;
+}
+
+form button {
+    grid-column: 2;
+    justify-self: start;
+    padding: 10px 25px;
+    background-color: #26374a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+input:invalid {
+    border-color: #dc3545;
+}
+
+footer {
+    text-align: center;
+    padding: 18px;
+    background-color: #26374a;
+    color: white;
+}
+
+@media (max-width: 576px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    form button {
+        grid-column: 1;
+    }
+
+    .menu a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
