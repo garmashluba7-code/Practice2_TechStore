@@ -1,0 +1,17 @@
+﻿@page "{category?}"
+@model InfoModel
+@{
+    ViewData["Title"] = "Інформація про категорію";
+}
+
+<h1>Інформація про категорію</h1>
+
+@if (string.IsNullOrEmpty(Model.Category))
+{
+    <p>Оберіть категорію товарів, щоб переглянути інформацію.</p>
+}
+else
+{
+    <h2>Інформація про: @Model.Category</h2>
+    <p>У цій категорії представлені товари магазину TechStore.</p>
+}
