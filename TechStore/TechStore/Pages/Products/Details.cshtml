@@ -1,0 +1,65 @@
+﻿@page "{id:int}"
+@model TechStore.Pages.Products.DetailsModel
+
+@{
+    ViewData["Title"] = "Деталі товару";
+}
+
+<h1 class="mb-4">Деталі товару</h1>
+
+@if (Model.Product != null)
+{
+    <div class="card shadow-sm" style="max-width: 600px;">
+        <div class="card-body">
+
+            <h3 class="card-title">@Model.Product.Name</h3>
+
+            <p>
+                <strong>Категорія:</strong>
+                @Model.Product.CategoryName
+            </p>
+
+            <p>
+                <strong>Ціна:</strong>
+                @Model.Product.Price.ToString("N2") грн
+            </p>
+
+            <p>
+                <strong>Кількість:</strong>
+                @Model.Product.Quantity
+            </p>
+
+            <p>
+                <strong>Опис:</strong>
+                @Model.Product.Description
+            </p>
+
+            @if (Model.Product.Quantity < 5)
+            {
+                <span class="badge bg-danger">Закінчується</span>
+            }
+            else
+            {
+                <span class="badge bg-success">У наявності</span>
+            }
+
+            <hr />
+
+            <form method="post"
+                  asp-page-handler="AddToCart"
+                  asp-route-id="@Model.Product.Id"
+                  class="d-inline">
+
+                <button type="submit" class="btn btn-success">
+                    🛒 Додати до кошика
+                </button>
+
+            </form>
+
+            <a asp-page="Index" class="btn btn-secondary">
+                До списку
+            </a>
+
+        </div>
+    </div>
+}

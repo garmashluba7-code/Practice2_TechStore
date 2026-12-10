@@ -1,0 +1,20 @@
+﻿@model Product
+
+<div class="card h-100 shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        <p class="text-muted">@Model.CategoryName</p>
+        <p>@Model.Description</p>
+        <p><strong>Ціна:</strong> @Model.Price.ToString("N2") грн</p>
+        <p><strong>Кількість:</strong> @Model.Quantity</p>
+
+        @if (Model.Quantity < 5)
+        {
+            <span class="badge bg-danger">Закінчується</span>
+        }
+        else
+        {
+            <span class="badge bg-success">У наявності</span>
+        }
+    </div>
+</div>

@@ -29,3 +29,38 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+/* Оформлення каталогу товарів */
+body {
+    background-color: #f5f7fb;
+}
+
+h1 {
+    color: #1f3c88;
+    font-weight: 700;
+}
+
+.table {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s;
+}
+
+    .card:hover {
+        transform: translateY(-4px);
+    }
+
+.card-title {
+    color: #1f3c88;
+    font-weight: 600;
+}
+
+footer {
+    margin-top: 30px;
+    padding: 15px 0;
+}
