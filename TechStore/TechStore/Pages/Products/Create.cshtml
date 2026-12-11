@@ -7,37 +7,71 @@
 
 <h1 class="mb-4">Додати новий товар</h1>
 
-<form method="post" class="col-md-6">
+<div class="row">
+    <div class="col-md-6">
 
-    <div class="mb-3">
-        <label asp-for="Product.Name" class="form-label">Назва товару</label>
-        <input asp-for="Product.Name" class="form-control" />
-        <span asp-validation-for="Product.Name" class="text-danger"></span>
+        <form method="post" novalidate>
+
+            <div asp-validation-summary="All"
+                 class="alert alert-danger"
+                 role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Product.Name" class="form-label"></label>
+                <span class="text-danger">*</span>
+                <input asp-for="Product.Name" class="form-control" />
+                <span asp-validation-for="Product.Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Product.CategoryName" class="form-label"></label>
+                <span class="text-danger">*</span>
+                <input asp-for="Product.CategoryName" class="form-control" />
+                <span asp-validation-for="Product.CategoryName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Product.Price" class="form-label"></label>
+                <span class="text-danger">*</span>
+                <input asp-for="Product.Price" type="number"
+                       step="0.01" class="form-control" />
+                <span asp-validation-for="Product.Price" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Product.Quantity" class="form-label"></label>
+                <span class="text-danger">*</span>
+                <input asp-for="Product.Quantity" type="number"
+                       class="form-control" />
+                <span asp-validation-for="Product.Quantity" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Product.Description" class="form-label"></label>
+                <textarea asp-for="Product.Description"
+                          class="form-control"></textarea>
+                <span asp-validation-for="Product.Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Product.SKU" class="form-label"></label>
+                <span class="text-danger">*</span>
+                <input asp-for="Product.SKU" class="form-control" />
+                <span asp-validation-for="Product.SKU" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Зберегти
+            </button>
+
+            <a asp-page="Index" class="btn btn-secondary">
+                Скасувати
+            </a>
+
+        </form>
     </div>
+</div>
 
-    <div class="mb-3">
-        <label asp-for="Product.CategoryName" class="form-label">Категорія</label>
-        <input asp-for="Product.CategoryName" class="form-control" />
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Product.Price" class="form-label">Ціна</label>
-        <input asp-for="Product.Price" type="number" step="0.01" class="form-control" />
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Product.Quantity" class="form-label">Кількість</label>
-        <input asp-for="Product.Quantity" type="number" class="form-control" />
-        <span asp-validation-for="Product.Quantity" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Product.Description" class="form-label">Опис</label>
-        <textarea asp-for="Product.Description" class="form-control"></textarea>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Зберегти</button>
-
-    <a asp-page="Index" class="btn btn-secondary">Скасувати</a>
-
-</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

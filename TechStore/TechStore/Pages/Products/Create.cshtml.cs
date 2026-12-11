@@ -15,29 +15,26 @@ namespace TechStore.Pages.Products
 
         public IActionResult OnPost()
         {
-            if (Product.Quantity < 0)
+            // Перевірка унікальності артикулу SKU
+            if (ProductStore.GetAll().Any(p =>
+                p.SKU.Equals(Product.SKU, StringComparison.OrdinalIgnoreCase)))
             {
                 ModelState.AddModelError(
-                    "Product.Quantity",
-                    "Кількість товару не може бути меншою за 0."
+                    "Product.SKU",
+                    "Товар з таким артикулом уже існує."
                 );
-
-                return Page();
             }
 
-            if (string.IsNullOrWhiteSpace(Product.Name))
+            // Перевірка всіх правил валідації
+            if (!ModelState.IsValid)
             {
-                ModelState.AddModelError(
-                    "Product.Name",
-                    "Введіть назву товару."
-                );
-
                 return Page();
             }
 
             ProductStore.Add(Product);
 
-            TempData["Message"] = $"Товар {Product.Name} успішно додано!";
+            TempData["Message"] =
+                $"Товар {Product.Name} успішно додано!";
 
             return RedirectToPage("Index");
         }
