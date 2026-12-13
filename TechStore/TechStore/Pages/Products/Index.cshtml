@@ -75,7 +75,7 @@ else
                 <tr class="@(product.Quantity < 5 ? "table-warning" : "")">
                     <td>@product.Id</td>
                     <td>@product.Name</td>
-                    <td>@product.CategoryName</td>
+                    <td>@product.Category?.Name</td>
                     <td>@product.Price.ToString("N2") грн</td>
                     <td>@product.Quantity</td>
                     <td>
