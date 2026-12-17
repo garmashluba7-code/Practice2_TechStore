@@ -17,14 +17,19 @@ namespace TechStore.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // Обмеження видалення категорії, якщо є товари
+            // Налаштування RowVersion для контролю одночасного редагування
+            modelBuilder.Entity<Product>()
+                .Property(p => p.RowVersion)
+                .IsRowVersion();
+
+            // Зв'язок товару з категорією
             modelBuilder.Entity<Product>()
                 .HasOne(p => p.Category)
                 .WithMany(c => c.Products)
                 .HasForeignKey(p => p.CategoryId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Унікальний артикул SKU
+            // Унікальний індекс артикула
             modelBuilder.Entity<Product>()
                 .HasIndex(p => p.SKU)
                 .IsUnique();

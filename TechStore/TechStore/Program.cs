@@ -4,21 +4,32 @@ using TechStore.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 // Підключення бази даних
-builder.Services.AddDbContext<AppDbContext>(options =>
+builder.Services.AddDbContextFactory<AppDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Add services to the container.
+builder.Services.AddQuickGridEntityFrameworkAdapter();
+
+builder.Services.AddDatabaseDeveloperPageExceptionFilter();
+
+// Підключення Razor Pages
 builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
+// Налаштування HTTP
+if (app.Environment.IsDevelopment())
+{
+    app.UseMigrationsEndPoint();
+}
+else
 {
     app.UseExceptionHandler("/Error");
     app.UseHsts();
 }
+
+app.UseStatusCodePagesWithReExecute("/not-found",
+    createScopeForStatusCodePages: true);
 
 app.UseHttpsRedirection();
 
@@ -29,6 +40,7 @@ app.UseAuthorization();
 app.MapGet("/ping", () => "TechStore працює!");
 
 app.MapStaticAssets();
+
 app.MapRazorPages()
    .WithStaticAssets();
 

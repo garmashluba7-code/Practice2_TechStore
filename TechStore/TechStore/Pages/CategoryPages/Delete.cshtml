@@ -1,0 +1,42 @@
+@page
+@model TechStore.Pages.CategoryPages.DeleteModel
+
+@{
+    ViewData["Title"] = "Видалення категорії";
+}
+
+<h1>Видалення категорії</h1>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @Model.ErrorMessage
+    </div>
+}
+
+<h3>Ви впевнені, що хочете видалити цю категорію?</h3>
+
+<div class="card p-3 mb-3">
+    <h4>Інформація про категорію</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-3">Назва категорії</dt>
+        <dd class="col-sm-9">@Model.Category.Name</dd>
+
+        <dt class="col-sm-3">Опис</dt>
+        <dd class="col-sm-9">@Model.Category.Description</dd>
+    </dl>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="Category.Id" />
+
+    <button type="submit" class="btn btn-danger">
+        Видалити
+    </button>
+
+    <a asp-page="./Index" class="btn btn-secondary">
+        Скасувати
+    </a>
+</form>

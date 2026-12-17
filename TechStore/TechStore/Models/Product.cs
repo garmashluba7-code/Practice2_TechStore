@@ -7,6 +7,9 @@ namespace TechStore.Models
     {
         public int Id { get; set; }
 
+        [Timestamp]
+        public byte[]? RowVersion { get; set; }
+
         [Display(Name = "Назва товару")]
         [Required(ErrorMessage = "Введіть назву товару.")]
         [StringLength(150, MinimumLength = 2,
