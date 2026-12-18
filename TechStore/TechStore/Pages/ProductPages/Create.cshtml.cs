@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using TechStore.Models;
 using TechStore.Data;
@@ -18,8 +19,21 @@ public class CreateModel : PageModel
     [BindProperty]
     public Product Product { get; set; } = default!;
 
-    public IActionResult OnGet()
+    public SelectList CategoryOptions { get; set; } = default!;
+
+    private async Task LoadCategoriesAsync()
     {
+        CategoryOptions = new SelectList(
+            await _context.Categories.OrderBy(c => c.Name).ToListAsync(),
+            "Id",
+            "Name",
+            Product?.CategoryId
+        );
+    }
+
+    public async Task<IActionResult> OnGetAsync()
+    {
+        await LoadCategoriesAsync();
         return Page();
     }
 
@@ -27,6 +41,7 @@ public class CreateModel : PageModel
     {
         if (!ModelState.IsValid)
         {
+            await LoadCategoriesAsync();
             return Page();
         }
 

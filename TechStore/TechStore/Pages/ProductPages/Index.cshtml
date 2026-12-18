@@ -1,4 +1,4 @@
-@page
+ @page
 @model TechStore.Pages.ProductPages.IndexModel
 
 @{
@@ -9,55 +9,157 @@
 
 @if (TempData["Message"] != null)
 {
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <div class="alert alert-success">
         @TempData["Message"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert"
-                aria-label="Закрити"></button>
     </div>
 }
 
-<p>
-    <a asp-page="Create" class="btn btn-primary">
-        Додати товар
-    </a>
-</p>
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-3">
+        <label class="form-label">Назва товару</label>
+        <input type="text" name="SearchString"
+               value="@Model.SearchString"
+               class="form-control"
+               placeholder="Введіть назву" />
+    </div>
 
-<table class="table table-bordered table-striped align-middle">
-    <thead class="table-dark">
-        <tr>
-            <th>Назва</th>
-            <th>Артикул</th>
-            <th>Ціна</th>
-            <th>Кількість</th>
-            <th>Опис</th>
-            <th>Категорія</th>
-            <th>Дії</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model.Products)
-        {
-            <tr class="@(item.Quantity == 0 ? "table-warning" : "")">
-                <td>@item.Name</td>
-                <td>@item.SKU</td>
-                <td>@item.Price.ToString("N2") грн</td>
-                <td>
-                    @item.Quantity
-                    @if (item.Quantity == 0)
-                    {
-                        <span class="badge bg-warning text-dark">
-                            Немає в наявності
-                        </span>
-                    }
-                </td>
-                <td>@item.Description</td>
-                <td>@(item.Category?.Name ?? "Не вказано")</td>
-                <td>
-                    <a asp-page="./Edit" asp-route-id="@item.Id">Редагувати</a> |
-                    <a asp-page="./Details" asp-route-id="@item.Id">Деталі</a> |
-                    <a asp-page="./Delete" asp-route-id="@item.Id">Видалити</a>
-                </td>
+    <div class="col-md-3">
+        <label class="form-label">Категорія</label>
+        <select name="CategoryId" class="form-select">
+            <option value="">Усі категорії</option>
+            @foreach (var category in Model.CategoryOptions)
+            {
+                <option value="@category.Value"
+                        selected="@(category.Value == Model.CategoryId?.ToString())">
+                    @category.Text
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label">Розмір сторінки</label>
+        <select name="pageSize" class="form-select">
+            <option value="5" selected="@(Model.PageSize == 5)">5</option>
+            <option value="10" selected="@(Model.PageSize == 10)">10</option>
+            <option value="20" selected="@(Model.PageSize == 20)">20</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <div class="form-check mt-4">
+            <input type="checkbox" name="OnlyInStock"
+                   value="true" class="form-check-input"
+                   checked="@Model.OnlyInStock" />
+            <label class="form-check-label">Лише наявні</label>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary mt-4">Шукати</button>
+        <a asp-page="./Index" class="btn btn-secondary mt-4">Скинути</a>
+    </div>
+
+    <input type="hidden" name="sortOrder" value="@Model.CurrentSort" />
+</form>
+
+<p><strong>Знайдено на цій сторінці: @Model.Products.Count</strong></p>
+
+@if (Model.Products.Count == 0)
+{
+    <div class="alert alert-info">Нічого не знайдено.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>
+                    <a class="text-white"
+                       asp-page="./Index"
+                       asp-route-sortOrder="@Model.NameSort"
+                       asp-route-searchString="@Model.SearchString"
+                       asp-route-categoryId="@Model.CategoryId"
+                       asp-route-onlyInStock="@Model.OnlyInStock"
+                       asp-route-pageSize="@Model.PageSize">
+                        Назва @(Model.CurrentSort == "name_desc" ? "▼" : "▲")
+                    </a>
+                </th>
+                <th>Артикул</th>
+                <th>
+                    <a class="text-white"
+                       asp-page="./Index"
+                       asp-route-sortOrder="@Model.PriceSort"
+                       asp-route-searchString="@Model.SearchString"
+                       asp-route-categoryId="@Model.CategoryId"
+                       asp-route-onlyInStock="@Model.OnlyInStock"
+                       asp-route-pageSize="@Model.PageSize">
+                        Ціна @(Model.CurrentSort == "price_desc" ? "▼" : "▲")
+                    </a>
+                </th>
+                <th>Кількість</th>
+                <th>Опис</th>
+                <th>Категорія</th>
+                <th>Дії</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var product in Model.Products)
+            {
+                <tr class="@(product.Quantity == 0 ? "table-warning" : "")">
+ <td>@product.Name</td>
+                    <td>@product.SKU</td>
+                    <td>@product.Price.ToString("N2") грн</td>
+                    <td>@product.Quantity</td>
+                    <td>@product.Description</td>
+                    <td>@(product.Category?.Name ?? "Не вказано")</td>
+                    <td>
+                        <a asp-page="./Edit" asp-route-id="@product.Id">Редагувати</a> |
+                        <a asp-page="./Details" asp-route-id="@product.Id">Деталі</a> |
+                        <a asp-page="./Delete" asp-route-id="@product.Id">Видалити</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(Model.Products.HasPreviousPage ? "" : "disabled")">
+                <a class="page-link"
+                   asp-page="./Index"
+                   asp-route-pageIndex="@(Model.Products.PageIndex - 1)"
+                   asp-route-sortOrder="@Model.CurrentSort"
+                   asp-route-searchString="@Model.SearchString"
+                   asp-route-categoryId="@Model.CategoryId"
+                   asp-route-onlyInStock="@Model.OnlyInStock"
+                   asp-route-pageSize="@Model.PageSize">
+                    Попередня
+                </a>
+            </li>
+
+            <li class="page-item disabled">
+                <span class="page-link">
+                    @Model.Products.PageIndex з @Model.Products.TotalPages
+                </span>
+            </li>
+
+            <li class="page-item @(Model.Products.HasNextPage ? "" : "disabled")">
+                <a class="page-link"
+                   asp-page="./Index"
+                   asp-route-pageIndex="@(Model.Products.PageIndex + 1)"
+                   asp-route-sortOrder="@Model.CurrentSort"
+                   asp-route-searchString="@Model.SearchString"
+                   asp-route-categoryId="@Model.CategoryId"
+                   asp-route-onlyInStock="@Model.OnlyInStock"
+                   asp-route-pageSize="@Model.PageSize">
+                    Наступна
+                </a>
+            </li>
+        </ul>
+    </nav>
+}
+
+<p>
+    <a asp-page="./Create" class="btn btn-primary">Додати товар</a>
+</p>

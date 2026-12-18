@@ -50,8 +50,9 @@
             <div class="form-group mb-3">
                 <label asp-for="Product.CategoryId" class="form-label">Категорія</label>
                 <select asp-for="Product.CategoryId"
-                        class="form-select"
-                        asp-items="ViewBag.CategoryId">
+                        asp-items="Model.CategoryOptions"
+                        class="form-select">
+                    <option value="">-- оберіть категорію --</option>
                 </select>
                 <span asp-validation-for="Product.CategoryId" class="text-danger"></span>
             </div>

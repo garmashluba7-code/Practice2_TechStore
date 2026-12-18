@@ -21,6 +21,18 @@ public class EditModel : PageModel
     [BindProperty]
     public Product Product { get; set; } = default!;
 
+    public SelectList CategoryOptions { get; set; } = default!;
+
+    private async Task LoadCategoriesAsync()
+    {
+        CategoryOptions = new SelectList(
+            await _context.Categories.OrderBy(c => c.Name).ToListAsync(),
+            "Id",
+            "Name",
+            Product?.CategoryId
+        );
+    }
+
     public async Task<IActionResult> OnGetAsync(int? id)
     {
         if (id == null) return NotFound();
@@ -32,8 +44,7 @@ public class EditModel : PageModel
 
         Product = product;
 
-        ViewData["CategoryId"] = new SelectList(
-            _context.Categories, "Id", "Name", Product.CategoryId);
+        await LoadCategoriesAsync();
 
         return Page();
     }
@@ -42,8 +53,7 @@ public class EditModel : PageModel
     {
         if (!ModelState.IsValid)
         {
-            ViewData["CategoryId"] = new SelectList(
-                _context.Categories, "Id", "Name", Product.CategoryId);
+            await LoadCategoriesAsync();
             return Page();
         }
 
@@ -52,7 +62,6 @@ public class EditModel : PageModel
 
         if (productToUpdate == null) return NotFound();
 
-        // Перевірка версії товару
         if (Product.RowVersion == null ||
             !Product.RowVersion.SequenceEqual(
                 productToUpdate.RowVersion ?? Array.Empty<byte>()))
@@ -62,9 +71,7 @@ public class EditModel : PageModel
                 "Товар було змінено іншим користувачем. " +
                 "Оновіть сторінку та повторіть редагування.");
 
-            ViewData["CategoryId"] = new SelectList(
-                _context.Categories, "Id", "Name", Product.CategoryId);
-
+            await LoadCategoriesAsync();
             return Page();
         }
 
@@ -81,8 +88,7 @@ public class EditModel : PageModel
 
         if (!updated)
         {
-            ViewData["CategoryId"] = new SelectList(
-                _context.Categories, "Id", "Name", Product.CategoryId);
+            await LoadCategoriesAsync();
             return Page();
         }
 
@@ -104,9 +110,7 @@ public class EditModel : PageModel
                 "Товар було змінено іншим користувачем. " +
                 "Оновіть сторінку та повторіть редагування.");
 
-            ViewData["CategoryId"] = new SelectList(
-                _context.Categories, "Id", "Name", Product.CategoryId);
-
+            await LoadCategoriesAsync();
             return Page();
         }
     }

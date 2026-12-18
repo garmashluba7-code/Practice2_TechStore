@@ -1,0 +1,37 @@
+﻿@page
+@model TechStore.Pages.CategoryPages.StatisticsModel
+
+@{
+    ViewData["Title"] = "Статистика товарів";
+}
+
+<h1 class="mb-3">Статистика товарів за категоріями</h1>
+
+@if (Model.Statistics.Count == 0)
+{
+    <div class="alert alert-info">Даних для статистики поки немає.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Категорія</th>
+                <th>Кількість товарів</th>
+                <th>Середня ціна</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Statistics)
+            {
+                <tr>
+                    <td>@item.CategoryName</td>
+                    <td>@item.ProductCount</td>
+                    <td>@item.AveragePrice.ToString("N2") грн</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-page="./Index" class="btn btn-secondary">Назад до категорій</a>

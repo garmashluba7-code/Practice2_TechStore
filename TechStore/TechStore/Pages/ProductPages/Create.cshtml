@@ -2,70 +2,69 @@
 @model TechStore.Pages.ProductPages.CreateModel
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Додати товар";
 }
 
-<h1>Create</h1>
+<h1>Додати товар</h1>
 
-<h4>Product</h4>
+<h4>Новий товар</h4>
 <hr />
+
 <div class="row">
     <div class="col-md-4">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <span class="text-danger">*</span>
-                <label asp-for="Product.Name" class="control-label"></label>
-                <input asp-for="Product.Name" class="form-control" aria-required="true"/>
+
+            <div class="form-group mb-3">
+                <label asp-for="Product.Name">Назва товару</label>
+                <input asp-for="Product.Name" class="form-control" />
                 <span asp-validation-for="Product.Name" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <span class="text-danger">*</span>
-                <label asp-for="Product.SKU" class="control-label"></label>
-                <input asp-for="Product.SKU" class="form-control" aria-required="true"/>
+
+            <div class="form-group mb-3">
+                <label asp-for="Product.SKU">Артикул</label>
+                <input asp-for="Product.SKU" class="form-control" />
                 <span asp-validation-for="Product.SKU" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Product.Price" class="control-label"></label>
+
+            <div class="form-group mb-3">
+                <label asp-for="Product.Price">Ціна</label>
                 <input asp-for="Product.Price" class="form-control" />
                 <span asp-validation-for="Product.Price" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Product.Quantity" class="control-label"></label>
+
+            <div class="form-group mb-3">
+                <label asp-for="Product.Quantity">Кількість</label>
                 <input asp-for="Product.Quantity" class="form-control" />
                 <span asp-validation-for="Product.Quantity" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Product.Description" class="control-label"></label>
+
+            <div class="form-group mb-3">
+                <label asp-for="Product.Description">Опис</label>
                 <input asp-for="Product.Description" class="form-control" />
                 <span asp-validation-for="Product.Description" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Product.CategoryId" class="control-label"></label>
-                <input asp-for="Product.CategoryId" class="form-control" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Product.CategoryId">Категорія</label>
+                <select asp-for="Product.CategoryId"
+                        asp-items="Model.CategoryOptions"
+                        class="form-select">
+                    <option value="">-- оберіть категорію --</option>
+                </select>
                 <span asp-validation-for="Product.CategoryId" class="text-danger"></span>
             </div>
+
             <div class="form-group">
-                <label asp-for="Product.Category" class="control-label"></label>
-                <input asp-for="Product.Category" class="form-control" />
-                <span asp-validation-for="Product.Category" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Product.CategoryName" class="control-label"></label>
-                <input asp-for="Product.CategoryName" class="form-control" />
-                <span asp-validation-for="Product.CategoryName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Додати товар" class="btn btn-primary" />
+                <a asp-page="./Index" class="btn btn-secondary">Назад</a>
             </div>
         </form>
     </div>
 </div>
 
-<div>
-    <a asp-page="./Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
