@@ -107,7 +107,7 @@ else
             @foreach (var product in Model.Products)
             {
                 <tr class="@(product.Quantity == 0 ? "table-warning" : "")">
- <td>@product.Name</td>
+<td>@product.Name</td>
                     <td>@product.SKU</td>
                     <td>@product.Price.ToString("N2") грн</td>
                     <td>@product.Quantity</td>
@@ -117,6 +117,15 @@ else
                         <a asp-page="./Edit" asp-route-id="@product.Id">Редагувати</a> |
                         <a asp-page="./Details" asp-route-id="@product.Id">Деталі</a> |
                         <a asp-page="./Delete" asp-route-id="@product.Id">Видалити</a>
+
+                        <form method="post" asp-page="/Cart/Index"
+                              asp-page-handler="Add" class="mt-2">
+                            <input type="hidden" name="id" value="@product.Id" />
+                            <button type="submit" class="btn btn-success btn-sm"
+                                    disabled="@(product.Quantity <= 0)">
+                                До кошика
+                            </button>
+                        </form>
                     </td>
                 </tr>
             }
@@ -162,4 +171,5 @@ else
 
 <p>
     <a asp-page="./Create" class="btn btn-primary">Додати товар</a>
+    <a asp-page="/Cart/Index" class="btn btn-success">Перейти до кошика</a>
 </p>

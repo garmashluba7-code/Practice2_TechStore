@@ -1,0 +1,78 @@
+﻿@page
+@model TechStore.Pages.Cart.IndexModel
+
+@{
+    ViewData["Title"] = "Кошик";
+}
+
+<div class="container mt-4">
+    <h1>Кошик</h1>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="alert alert-info">
+            Ваш кошик порожній.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Ціна</th>
+                    <th>Кількість</th>
+                    <th>Сума</th>
+                    <th>Дія</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.Price.ToString("N2") грн</td>
+                        <td>
+                            <form method="post" asp-page-handler="Update"
+                                  class="d-flex gap-2">
+                                <input type="hidden" name="id"
+                                       value="@item.ProductId" />
+                                <input type="number" name="quantity"
+                                       value="@item.Quantity" min="1"
+                                       class="form-control"
+                                       style="width: 85px;" />
+                                <button type="submit"
+                                        class="btn btn-primary btn-sm">
+                                    Оновити
+                                </button>
+                            </form>
+                        </td>
+                        <td>
+                            @((item.Price * item.Quantity).ToString("N2")) грн
+                        </td>
+                        <td>
+                            <form method="post" asp-page-handler="Remove">
+                                <input type="hidden" name="id"
+                                       value="@item.ProductId" />
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Видалити
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <h4 class="text-end">
+            Разом: @Model.Total.ToString("N2") грн
+        </h4>
+
+        <form method="post" asp-page-handler="Clear">
+            <button type="submit" class="btn btn-danger">
+                Очистити кошик
+            </button>
+        </form>
+    }
+</div>
